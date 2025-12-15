@@ -1,0 +1,15 @@
+<Window x:Class="AdminWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin – Luk recepter" Height="180" Width="360">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0" Content="Luk recepter ældre end 2 år" Height="35"
+                Click="CloseExpired_Click"/>
+        <TextBlock Grid.Row="1" x:Name="ResultText" Margin="0,10,0,0" TextWrapping="Wrap"/>
+    </Grid>
+</Window>

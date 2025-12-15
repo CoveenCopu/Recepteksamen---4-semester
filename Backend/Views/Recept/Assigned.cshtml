@@ -1,0 +1,35 @@
+@model List<DTO.Models.ReceptDto>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Recepter til apotek</title>
+</head>
+<body>
+    <h1>Recepter til apotek @ViewBag.ApotekId</h1>
+
+    @Html.ActionLink("Til CPR-søgning", "Search", "Recept")
+
+    @if (!Model.Any())
+    {
+        <p>Ingen åbne recepter tildelt dette apotek.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var r in Model)
+            {
+                <li>
+                    Recept @Html.DisplayFor(_ => r.Id)
+                    – CPR @Html.DisplayFor(_ => r.Cpr)
+                    – Oprettet @r.Oprettet.ToShortDateString()
+                    [
+                    @Html.ActionLink("Detaljer", "Details", "Recept", new { id = r.Id }, null)
+                    ]
+                </li>
+            }
+        </ul>
+    }
+</body>
+</html>

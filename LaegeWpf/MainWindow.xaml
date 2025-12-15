@@ -1,0 +1,57 @@
+<Window x:Class="LaegeWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lægehus – Opret recept" Height="480" Width="420">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Ydernummer:" Grid.Row="0"/>
+        <TextBox Grid.Row="0" Margin="140,0,0,5" Text="{Binding Ydernummer}"/>
+        <TextBlock Text="CPR:" Grid.Row="1"/>
+        <TextBox Grid.Row="1" Margin="140,0,0,5" Text="{Binding Cpr}"/>
+        <TextBlock Text="Oprettet:" Grid.Row="2"/>
+        <TextBox Grid.Row="2" Margin="140,0,0,5" Text="{Binding OprettetDato}"/>
+        <TextBlock Text="ApotekId (valgfri):" Grid.Row="3"/>
+        <TextBox Grid.Row="3" Margin="140,0,0,5" Text="{Binding ApotekId}"/>
+        <TextBlock Text="Ny ordination:" Grid.Row="4" Margin="0,4,0,6"/>
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,0,0,3">
+            <TextBlock Text="Lægemiddel" Width="100" Margin="5,0"/>
+            <TextBlock Text="Dosis" Width="100" Margin="5,0"/>
+            <TextBlock Text="Antal" Width="60" Margin="5,0"/>
+        </StackPanel>
+        <StackPanel Grid.Row="6" Orientation="Horizontal" Margin="0,5,0,5">
+            <TextBox Width="100" Margin="5" Text="{Binding NewLaegemiddel}" />
+            <TextBox Width="100" Margin="5" Text="{Binding NewDosis}" />
+            <TextBox Width="60" Margin="5" Text="{Binding NewAntal}" />
+            <Button Content="Tilføj" Width="60" Click="AddOrdination_Click"/>
+        </StackPanel>
+
+        <ListBox Grid.Row="7" ItemsSource="{Binding Ordinationer}" Height="120" Margin="0,5,0,5">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Laegemiddel}" FontWeight="Bold" Margin="0,0,5,0"/>
+                        <TextBlock Text="{Binding Dosis}" Margin="0,0,5,0"/>
+                        <TextBlock Text="{Binding AntalUdleveringer}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Button Grid.Row="8" Content="Opret recept" Height="30"
+                HorizontalAlignment="Left" Width="140"
+                Click="CreateRecept_Click"/>
+    </Grid>
+</Window>

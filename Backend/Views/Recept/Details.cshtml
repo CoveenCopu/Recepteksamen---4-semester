@@ -1,0 +1,53 @@
+@model DTO.Models.ReceptDto
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Recept detaljer</title>
+</head>
+<body>
+    <h1>Recept @Html.DisplayFor(m => m.Id)</h1>
+
+    @if (TempData["Error"] != null)
+    {
+        <p style="color:red">@TempData["Error"]</p>
+    }
+    @if (TempData["Message"] != null)
+    {
+        <p style="color:green">@TempData["Message"]</p>
+    }
+
+    <p>CPR: @Html.DisplayFor(m => m.Cpr)</p>
+    <p>Ydernummer: @Html.DisplayFor(m => m.Ydernummer)</p>
+    <p>Oprettet: @Html.DisplayFor(m => m.Oprettet)</p>
+    <p>Lukket: @(Model.Lukket ? "Ja" : "Nej")</p>
+
+    <table border="1" cellpadding="4">
+        <tr>
+            <th>Lægemiddel</th>
+            <th>Dosis</th>
+            <th>Udleveringer</th>
+            <th>Handling</th>
+        </tr>
+
+        @foreach (var o in Model.Ordinationer)
+        {
+            <tr>
+                <td>@Html.DisplayFor(x => o.Laegemiddel)</td>
+                <td>@Html.DisplayFor(x => o.Dosis)</td>
+                <td>@o.ForetagneUdleveringer / @o.AntalUdleveringer</td>
+                <td>
+                    @using (Html.BeginForm("Deliver", "Recept", FormMethod.Post))
+                    {
+                        @Html.Hidden("ordinationId", o.Id)
+                        <button type="submit">Udlever</button>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+
+    @Html.ActionLink("Tilbage til søgning", "Search", "Recept", new { cpr = Model.Cpr }, null)
+</body>
+</html>

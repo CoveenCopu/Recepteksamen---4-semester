@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Backend\\MVC.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "LaegeWpf\\LaegeWpf.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "AdminWpf\\AdminWpf.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
